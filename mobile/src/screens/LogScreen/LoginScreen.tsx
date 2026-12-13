@@ -165,7 +165,7 @@ const LoginScreen = ({ navigation }: any) => {
             <View style={styles.logoBadge}>
               <Text style={styles.logoEmoji}>🏃</Text>
             </View>
-            <Text style={styles.appName}>FitTrack</Text>
+            <Text style={styles.appName}>MyFitt</Text>
             <Text style={styles.welcomeTitle}>Üdvözlünk újra!</Text>
             <Text style={styles.welcomeSubtitle}>
               Jelentkezz be az edzéseid folytatásához és napi céljaid eléréséhez.
