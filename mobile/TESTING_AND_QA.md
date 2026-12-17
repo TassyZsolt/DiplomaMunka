@@ -1,4 +1,4 @@
-# FitTrack - Szakdolgozati Rendszertesztek és Minőségbiztosítási Napló
+# MyFitness v2.0 - Szakdolgozati Rendszertesztek és Minőségbiztosítási Napló
 
 Ez a dokumentum a szakdolgozatom 4. és 5. fejezetéhez kapcsolódó gyakorlati ellenőrzéseket, teszteredményeket és javításokat foglalja össze. A célom az volt, hogy a fejlesztés során ne csak kézzel nyomkodjam végig a felületet, hanem automatizált egységtesztekkel és szisztematikus ellenőrzésekkel támasszam alá: a számítási modulok pontosak, a képernyők reszponzívak, a felhőbe való mentés stabil, és az adatbázis védelme is zár.
 
@@ -21,13 +21,14 @@ npm test
    - Nőknél: `10 * súly + 6.25 * magasság - 5 * életkor - 161`
 
 2. **TDEE (napi teljes energiafelhasználás) és célkalória:**
-   - `TDEE = BMR * aktivitási szorzó` (ülőmunkától az extra aktivitásig: 1.2 – 1.9)
-   - Cél szerinti finomhangolás: fogyásnál -500 kcal deficit, tömegnövelésnél +350 kcal többlet, súlytartásnál változatlan.
+   - `TDEE = BMR * aktivitási szorzó` (ülőmunkától az extrém terhelésig: 1.2 – 1.9, alapértelmezett: 1.55)
+   - Cél szerinti finomhangolás: fogyásnál `max(1200, TDEE - 500)`, izomtömeg-növelésnél `+350 kcal`, erőnlétnél `+150 kcal`, állóképességnél `+100 kcal`, súlytartásnál változatlan (hiányzó profiladatoknál `2200 kcal`).
 
-3. **Makrotápanyag megoszlás:**
-   - Fehérje: 2 g / testsúly-kg
-   - Zsír: 0.9 g / testsúly-kg
-   - Szénhidrát: a fennmaradó kalória (illetve ketogén étrend esetén alacsony szénhidrát és magasabb zsír).
+3. **Makrotápanyag-megoszlás (százalékos felosztás a napi célkalóriából):**
+   - **Hagyományos (`Regular`):** 50% szénhidrát, 25% fehérje, 25% zsír
+   - **Ketogén (`Ketogenic`):** 5% szénhidrát, 25% fehérje, 70% zsír
+   - **Vegán (`Vegan`):** 55% szénhidrát, 25% fehérje, 20% zsír
+   - Grammértékre váltás: szénhidrát és fehérje `÷ 4 kcal/g`, zsír `÷ 9 kcal/g`. Az étkezésnapló kalóriafókuszú (étel neve, kategória, kcal).
 
 4. **Epley 1RM becslés és erőintenzitási zónák:**
    - `1RM = Súly * (1 + Ismétlés / 30)` (1 ismétlésnél a képlet nem torzít: `1RM = Súly`)

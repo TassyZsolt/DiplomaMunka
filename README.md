@@ -1,6 +1,10 @@
-# FitApp - Diplomamunka
+# MyFitness v2.0 - Diplomamunka
 
-Mobil fitnesz és aktivitáskövető alkalmazás, ami React Native és Firebase alapon készült. Lépésszámlálást, edzésterveket, edzésnaplózást, kalóriabevitelt és személyes rekordokat kezel.
+Mobil kalóriaszámláló, edzés- és aktivitáskövető alkalmazás (MyFitness v2.0), amely React Native (Expo SDK 57), TypeScript és Firebase alapon készült. Lépésszámlálást, edzésterveket, aktív edzésnaplózást, célkalória-alapú étkezéskövetést, vízfogyasztást és személyes rekordokat kezel.
+
+## Tesztfiók a bírálathoz
+
+A bírálathoz előkészített tesztfiók belépési adatai a leadott elektronikus mellékletben (`.zip`) szerepelnek, illetve az alkalmazásban bármikor regisztrálható saját fiók is.
 
 ## Gyors indítás
 
@@ -21,11 +25,11 @@ npx expo start --go
 
 ## Önálló APK telepítés
 
-Ha nem szeretnéd forráskódból futtatni, a kész Android alkalmazás elérhető a GitHub Releases fül alatt app-release.apk néven. Ezt csak le kell tölteni a telefonra és feltelepíteni.
+Ha nem szeretnéd forráskódból futtatni, a kész Android alkalmazás elérhető a GitHub Releases fül alatt (`v2.0.apk` / `app-release.apk`). Ezt csak le kell tölteni a telefonra és feltelepíteni.
 
 ## Használt technológiák
 
-- Frontend: React Native, Expo, TypeScript
+- Frontend: React Native, Expo SDK 57, TypeScript
 - Navigáció: React Navigation
 - Backend és adatbázis: Firebase Authentication és Cloud Firestore
 - Szenzorok: Expo Sensors lépésszámlálóhoz
@@ -35,7 +39,7 @@ Ha nem szeretnéd forráskódból futtatni, a kész Android alkalmazás elérhet
 ## Főbb modulok és funkciók
 
 - Főoldal: napi lépésszám, kalóriabevitel, vízbevitel és edzések áttekintése.
-- Edzés modul: sablonok és egyéni edzéstervek készítése, aktív edzés közbeni széria és ismétlés rögzítés, pihenőidő időzítő.
+- Edzés modul: sablonok és egyéni edzéstervek készítése, aktív edzés közbeni széria és ismétlés rögzítés, edzésidőmérő.
 - Lépésszámláló: a telefon beépített lépésszenzorát használja a napi aktivitás és a megtett távolság mérésére.
 - Étrend és folyadék: ételek kalóriaértékének gyors rögzítése, valamint napi vízbevitel követése.
 - Rekordok: egyéni csúcsok nyilvántartása és egyismétléses maximum becslés.
